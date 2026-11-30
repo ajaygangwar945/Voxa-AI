@@ -1,0 +1,5 @@
+# Optional heavy ML dependencies (used in Docker / Python 3.11-3.12 environments)
+chromadb>=0.5.20
+sentence-transformers>=3.0.0
+google-api-python-client>=2.150.0
+google-auth>=2.35.0
