@@ -163,8 +163,17 @@ export function useVoiceAgent({ voiceRate = 1.0, voicePitch = 1.0 } = {}) {
       setConfirmationRequired(false);
       setRagHits([]);
 
-      const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-      const wsUrl = `${protocol}://${window.location.host}/ws/voice/${newCallId}?language=${encodeURIComponent(
+      const envWsUrl = (import.meta.env.VITE_WS_URL || "").replace(/\/+$/, "");
+      const envApiUrl = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+      let wsBase = envWsUrl;
+      if (!wsBase && envApiUrl) {
+        wsBase = envApiUrl.replace(/^http:/, "ws:").replace(/^https:/, "wss:");
+      }
+      if (!wsBase) {
+        const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+        wsBase = `${protocol}://${window.location.host}`;
+      }
+      const wsUrl = `${wsBase}/ws/voice/${newCallId}?language=${encodeURIComponent(
         selectedLang
       )}`;
 
